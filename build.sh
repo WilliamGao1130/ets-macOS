@@ -52,6 +52,8 @@ mkdir -p "$APP_DIR"
 cp -R app "$APP_DIR/app"
 cp -R resources "$APP_DIR/resources"
 cp package.json "$APP_DIR/package.json"
+# GitHub 上传/压缩包解压会丢可执行位，打包时补上（SevenZip 插件依赖它解压资源包）
+chmod +x "$APP_DIR/resources/7zz"
 # 去掉开发期依赖，打包后只保留运行必需文件
 python3 - "$APP_DIR/package.json" <<'PY'
 import json, sys

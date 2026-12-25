@@ -19,6 +19,41 @@ const { execFile } = require('child_process');
 
 const SQLITE = '/usr/bin/sqlite3';
 
+/**
+ * macOS 11（Big Sur）自带的 sqlite3 是 3.32.3，不认识 -json（该参数 SQLite 3.33 才加入）。
+ * 这里先探测版本：支持就用 -json，不支持退回 -line（"列 = 值"，记录之间空行），
+ * 再把输出解析成对象数组。两种模式下列名一致，页面按 row.Entry / row.Value 取值不受影响。
+ */
+let jsonMode = null;
+function supportsJsonMode() {
+  if (jsonMode !== null) return Promise.resolve(jsonMode);
+  return new Promise((resolve) => {
+    execFile(SQLITE, ['--version'], { timeout: 5000 }, (err, stdout) => {
+      const m = String(stdout || '').match(/^(\d+)\.(\d+)\.(\d+)/);
+      jsonMode = !err && !!m && (Number(m[1]) > 3 || (Number(m[1]) === 3 && Number(m[2]) >= 33));
+      resolve(jsonMode);
+    });
+  });
+}
+
+/** sqlite3 -line 输出 -> 对象数组（值保持字符串，与 -json 的 VARCHAR 行为一致） */
+function parseLineRows(out) {
+  const rows = [];
+  let row = null;
+  String(out || '').split(/\r?\n/).forEach((line) => {
+    if (!line.trim()) {
+      if (row) { rows.push(row); row = null; }
+      return;
+    }
+    const i = line.indexOf(' = ');
+    if (i < 0) return;
+    if (!row) row = {};
+    row[line.slice(0, i).trim()] = line.slice(i + 3);
+  });
+  if (row) rows.push(row);
+  return rows;
+}
+
 function run(db, args, sql) {
   return new Promise((resolve, reject) => {
     const child = execFile(SQLITE, [db, ...args], { timeout: 15000, maxBuffer: 32 * 1024 * 1024 },
@@ -67,10 +102,17 @@ module.exports = {
       api.respond('');
       return;
     }
-    run(db, ['-json', '-readonly'], String(p.sql || '') + ';')
-      .then((out) => {
+    const sql = String(p.sql || '') + ';';
+    supportsJsonMode()
+      .then((json) => run(db, json ? ['-json', '-readonly'] : ['-line', '-readonly'], sql)
+        .then((out) => ({ json, out })))
+      .then(({ json, out }) => {
         let rows = [];
-        try { rows = JSON.parse(out || '[]'); } catch (e) { rows = []; }
+        if (json) {
+          try { rows = JSON.parse(out || '[]'); } catch (e) { rows = []; }
+        } else {
+          rows = parseLineRows(out);
+        }
         if (!Array.isArray(rows)) rows = [];
         // 每行保持对象形态：页面按 row.Entry / row.Value 取值
         const payload = JSON.stringify({ code: 0, msg: 'ok', data: JSON.stringify(rows) });

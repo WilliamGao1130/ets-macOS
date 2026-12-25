@@ -1,0 +1,168 @@
+gaoyiwei:Downloads/ $ nano ./build_ETS.sh                            [21:03:36]
+gaoyiwei:Downloads/ $ chmod +x ./build_ETS.sh                        [21:04:19]
+gaoyiwei:Downloads/ $ ./build_ETS.sh                                 [21:04:30]
+Cloning into 'ets-macOS'...
+remote: Enumerating objects: 80, done.
+remote: Counting objects: 100% (80/80), done.
+remote: Compressing objects: 100% (74/74), done.
+remote: Total 80 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (80/80), 4.78 MiB | 935.00 KiB/s, done.
+Resolving deltas: 100% (5/5), done.
+
+added 70 packages, and audited 71 packages in 53s
+
+17 packages are looking for funding
+  run `npm fund` for details
+
+2 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.9.8 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+node_modules/electron/dist/Electron.app/Contents/MacOS/Electron: Mach-O 64-bit executable x86_64
+
+> ets-mac-shell@1.0.6 start
+> electron .
+
+[2026-12-25T13:05:45.690Z] [INFO] [shell] 启动 E听说 macOS 壳 v1.0.6，home=https://statics.ets100.com/ets-student-pc-web/index.html
+[2026-12-25T13:05:45.705Z] [INFO] [shell] 初始化 localdata/ETS.db
+[2026-12-25T13:05:47.702Z] [INFO] [shell] 麦克风权限状态: granted
+[2026-12-25T13:05:48.477Z] [INFO] [shell] mq_server 已启动 127.0.0.1:40001
+[2026-12-25T13:05:57.526Z] [INFO] [signprobe] v2 pid=pcWin sign=85ef0225441c8261fdc42b9049c8505a -> HTTP 200 [{"msg":"成功","code":0,"body":{"hd_pk_activity_config":"{\"pk_king\":{\"begin_time\":\"2024-10-01 00:00:00\",\"end_time\"
+[2026-12-25T13:05:57.528Z] [INFO] [signprobe] v1 pid=grlx sign=665a9e84a6275934b4fcec118f2ba333 -> HTTP 200 [{"msg":"成功","code":0,"body":{"hd_pk_activity_config":"{\"pk_king\":{\"begin_time\":\"2024-10-01 00:00:00\",\"end_time\"
+[2026-12-25T13:05:57.530Z] [INFO] [signprobe] 采用 v2 协议
+[2026-12-25T13:06:00.974Z] [INFO] [cert] 放行 statics.ets100.com（*.ets100.com）
+[2026-12-25T13:06:01.830Z] [INFO] [shim] 已补 Uint8Array.fromBase64（避免页面走 split/map 大数组回退路径）
+[2026-12-25T13:06:01.838Z] [INFO] [shell] 桥接层已注入，home=https://statics.ets100.com/ets-student-pc-web/index.html
+[2026-12-25T13:06:04.635Z] [INFO] [bridge] -> ShellHelper.getconfig cb=bff91d96fc8b5099763aca95839ab3ca@getconfig args=
+[2026-12-25T13:06:04.708Z] [INFO] [bridge] -> appcontroller.init cb=1a5e0fcdc438f637bb3042b16fa3b74d@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"1a5e0fcdc438f637bb3042b16fa3b74d","error_callback_id":"1a5e0fcdc438f637bb3042b16fa3b74d@error"}
+[2026-12-25T13:06:04.718Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=1a5e0fcdc438f637bb3042b16fa3b74d@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"1a5e0fcdc438f637bb3042b16fa3b74d","error_callback_id":"1a5e0fcdc438f637bb3042b16fa3b74d@error","win_x":-1,"win_y":-1,"win_width":780,"win_height":480}
+[2026-12-25T13:06:04.812Z] [INFO] [bridge] -> sqlitepln.init cb=33de97b41e929239e734cf8d1c1b2a84@init args={"id":"33de97b41e929239e734cf8d1c1b2a84","error_callback_id":"33de97b41e929239e734cf8d1c1b2a84@error"}
+[2026-12-25T13:06:04.812Z] [INFO] [bridge] -> sqlitepln.connect cb=33de97b41e929239e734cf8d1c1b2a84@connect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:04.813Z] [INFO] [sqlitepln] connect /Users/gaoyiwei/Library/Application Support/E听说/localdata/ETS.db
+[2026-12-25T13:06:04.816Z] [INFO] [bridge] -> sqlitepln.execQuery cb=33de97b41e929239e734cf8d1c1b2a84@query args={"sql":"SELECT * FROM Config","query_result_callback":"aec3e4f8c484842d51fd12a644bd955e@query_result"}
+[2026-12-25T13:06:04.844Z] [WARN] [sqlitepln] query 失败: /usr/bin/sqlite3: Error: unknown option: -json
+Use -help for a list of options.
+[2026-12-25T13:06:04.860Z] [INFO] [bridge] -> sqlitepln.disconnect cb=33de97b41e929239e734cf8d1c1b2a84@disconnect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:04.861Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/plugins/stic/filehelper_91fa8225.js
+[2026-12-25T13:06:05.587Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/plugins/risk-h5-sdk.release.1.0.0_d596189f.js
+[2026-12-25T13:06:05.588Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/assets/index-ebbe4f80.js
+[2026-12-25T13:06:05.588Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/plugins/stic/etshelper_25410f12.js
+[2026-12-25T13:06:05.589Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/plugins/gt4_ead000fa.js
+[2026-12-25T13:06:05.589Z] [WARN] [net] net::ERR_ABORTED GET https://statics.ets100.com/ets-student-pc-web/images/Icon_Top_Tool_Close_Normal.png
+[2026-12-25T13:06:05.785Z] [INFO] [shim] 已补 Uint8Array.fromBase64（避免页面走 split/map 大数组回退路径）
+[2026-12-25T13:06:05.786Z] [INFO] [shell] 桥接层已注入，home=https://statics.ets100.com/ets-student-pc-web/index.html
+[2026-12-25T13:06:06.355Z] [INFO] [bridge] -> ShellHelper.getconfig cb=ffc663aae726038ae4b6a6d43e39ecf3@getconfig args=
+[2026-12-25T13:06:06.399Z] [INFO] [bridge] -> appcontroller.init cb=7d2993d4cb4021475fcdadbc533f5ea3@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"7d2993d4cb4021475fcdadbc533f5ea3","error_callback_id":"7d2993d4cb4021475fcdadbc533f5ea3@error"}
+[2026-12-25T13:06:06.399Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=7d2993d4cb4021475fcdadbc533f5ea3@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"7d2993d4cb4021475fcdadbc533f5ea3","error_callback_id":"7d2993d4cb4021475fcdadbc533f5ea3@error","win_x":-1,"win_y":-1,"win_width":780,"win_height":480}
+[2026-12-25T13:06:06.592Z] [INFO] [bridge] -> sqlitepln.init cb=bbebb1b892afcec1f66e6357993466fe@init args={"id":"bbebb1b892afcec1f66e6357993466fe","error_callback_id":"bbebb1b892afcec1f66e6357993466fe@error"}
+[2026-12-25T13:06:06.592Z] [INFO] [bridge] -> sqlitepln.connect cb=bbebb1b892afcec1f66e6357993466fe@connect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:06.592Z] [INFO] [sqlitepln] connect /Users/gaoyiwei/Library/Application Support/E听说/localdata/ETS.db
+[2026-12-25T13:06:06.592Z] [INFO] [bridge] -> sqlitepln.execQuery cb=bbebb1b892afcec1f66e6357993466fe@query args={"sql":"SELECT * FROM Config","query_result_callback":"c232f49abe9aa12f2c771cd82cb47209@query_result"}
+[2026-12-25T13:06:06.623Z] [WARN] [sqlitepln] query 失败: /usr/bin/sqlite3: Error: unknown option: -json
+Use -help for a list of options.
+[2026-12-25T13:06:06.624Z] [INFO] [bridge] -> sqlitepln.disconnect cb=bbebb1b892afcec1f66e6357993466fe@disconnect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:08.615Z] [INFO] [page:1] XRTC <Info>  browserDetails.browser [object Object]
+[2026-12-25T13:06:08.722Z] [INFO] [bridge] -> ShellHelper.init cb=f7381f188433b2be790108ea1f249429@init args={"id":"f7381f188433b2be790108ea1f249429","error_callback_id":"f7381f188433b2be790108ea1f249429@error","monitor_usb_id":"f7381f188433b2be790108ea1f249429@monitorUsb","act_get_auth_id":"f7381f188433b2be790108ea1f249429@getactauth","act_auth_id":"f7381f188433b2be790108ea1f249429@actauth"}
+[2026-12-25T13:06:08.726Z] [INFO] [bridge] -> HttpHelper.init cb=13c90ccc7a3441f8e5aad784c06ab51a@init args={"id":"13c90ccc7a3441f8e5aad784c06ab51a","error_callback_id":"13c90ccc7a3441f8e5aad784c06ab51a@error","httpload_progress_callback_id":"13c90ccc7a3441f8e5aad784c06ab51a@httploadprogress","upload_callback_id":"13c90ccc7a3441f8e5aad784c06ab51a@uploadresult","download_callback_id":"13c90ccc7a3441f8e5aad784c06ab51a@downloadpresult"}
+[2026-12-25T13:06:08.726Z] [INFO] [bridge] -> FileHelper.init cb=daf64fb14aa6e2d38fe678dc89853410@init args={"id":"daf64fb14aa6e2d38fe678dc89853410","error_callback_id":"daf64fb14aa6e2d38fe678dc89853410@error"}
+[2026-12-25T13:06:08.743Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\\\mq_server\\\\ets_mq_server.exe"}
+[2026-12-25T13:06:08.761Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/' was loaded over HTTPS, but requested an insecure resource 'http://file.fei.ets100.com/network_test'. This content should also be served over HTTPS.
+[2026-12-25T13:06:08.763Z] [INFO] [bridge] -> EtsHelper.init cb=0bd4ea11aa044017d02222c17666bb30@init args={"id":"0bd4ea11aa044017d02222c17666bb30","error_callback_id":"0bd4ea11aa044017d02222c17666bb30@error"}
+[2026-12-25T13:06:08.763Z] [INFO] [bridge] -> ShellHelper.getvolume cb=f13b56c9e5cd62600cf88ab16544361a@getvolume args={"type":0}
+[2026-12-25T13:06:08.780Z] [INFO] [bridge] -> EtsHelper.get_appdata_path cb=0bd4ea11aa044017d02222c17666bb30@get_appdata_path args=
+[2026-12-25T13:06:08.782Z] [INFO] [bridge] -> ShellHelper.getconfig cb=be7b63641d243bba2d00be1f90dc6740@getconfig args=
+[2026-12-25T13:06:08.810Z] [INFO] [bridge] -> ShellHelper.getpcinfo cb=1282aafb97a030843f7a43aa9f73a6ab@getpcinfo args=360:360se,ekrn:ekrn
+[2026-12-25T13:06:08.816Z] [INFO] [bridge] -> sqlitepln.init cb=d371b73ce10abd86f1666f0494e3011e@init args={"id":"d371b73ce10abd86f1666f0494e3011e","error_callback_id":"d371b73ce10abd86f1666f0494e3011e@error"}
+[2026-12-25T13:06:08.831Z] [INFO] [bridge] -> sqlitepln.connect cb=d371b73ce10abd86f1666f0494e3011e@connect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:08.838Z] [INFO] [sqlitepln] connect /Users/gaoyiwei/Library/Application Support/E听说/localdata/ETS.db
+[2026-12-25T13:06:08.840Z] [INFO] [bridge] -> sqlitepln.execQuery cb=d371b73ce10abd86f1666f0494e3011e@query args={"sql":"select value from Config where section='UpdateLoginInfo' and entry='LoginInfo'","query_result_callback":"ea09cdf9b4a72c197c89d72c4ff01cb4@query_result"}
+[2026-12-25T13:06:09.014Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\\\mq_server\\\\ets_mq_server.exe"}
+[2026-12-25T13:06:09.033Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\\\temp\\\\tools\\\\clean_cache.bat"}
+[2026-12-25T13:06:09.034Z] [WARN] [sqlitepln] query 失败: /usr/bin/sqlite3: Error: unknown option: -json
+Use -help for a list of options.
+[2026-12-25T13:06:09.034Z] [INFO] [bridge] -> sqlitepln.disconnect cb=d371b73ce10abd86f1666f0494e3011e@disconnect args={"dbpath":".\\localdata\\ETS.db","password":""}
+[2026-12-25T13:06:09.035Z] [INFO] [bridge] -> sqlitepln.destroy cb=d371b73ce10abd86f1666f0494e3011e@destroy args=
+[2026-12-25T13:06:09.036Z] [INFO] [bridge] -> EtsHelper.encode_api_body_v2 cb=bdca9ded9559e227e76157650adf7d04@encode_api_body_v2 args={"body":"W3siciI6ImcvZXZhbHVhdGlvbi9wcmVjaGVjay9jb25maWciLCJwYXJhbXMiOnsic2lnbl9yZXNwb25zZSI6MSwic24iOiJ0ZXN0Iiwic3lzdGVtIjo0LCJnbG9iYWxfY2xpZW50X3ZlcnNpb24iOiIiLCJjaGVja1Rva2VuIjpmYWxzZSwiY2xpZW50Ijo0fX1d","time":"1798203968943"}
+[2026-12-25T13:06:09.104Z] [INFO] [bridge] -> EtsHelper.encode_api_body_v2 cb=e0c0ec059755b3a462d9a421a0209c69@encode_api_body_v2 args={"body":"W3siciI6InN5c3RlbS9jb25maWciLCJwYXJhbXMiOnsic2lnbl9yZXNwb25zZSI6MSwic24iOiJ0ZXN0Iiwic3lzdGVtIjo0LCJnbG9iYWxfY2xpZW50X3ZlcnNpb24iOiIiLCJjaGVja1Rva2VuIjpmYWxzZX19XQ==","time":"1798203968943"}
+[2026-12-25T13:06:09.109Z] [INFO] [bridge] -> EtsHelper.encode_api_body_v2 cb=a5087aaf7708b5d058b5e3b0f25fc457@encode_api_body_v2 args={"body":"W3siciI6ImZpbGUvZG93bmxvYWQiLCJwYXJhbXMiOnsic2lnbl9yZXNwb25zZSI6MSwic24iOiJ0ZXN0Iiwic3lzdGVtIjo0LCJnbG9iYWxfY2xpZW50X3ZlcnNpb24iOiIiLCJrZXkiOiJwY19zdGljX3Rvb2xzIiwidXNlX2h0dHBzIjoxfX1d","time":"1798203969058"}
+[2026-12-25T13:06:09.403Z] [INFO] [cert] 放行 api.ets100.com（*.ets100.com）
+[2026-12-25T13:06:09.595Z] [INFO] [cert] 放行 cdnfei.ets100.com（*.ets100.com）
+[2026-12-25T13:06:09.602Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\plugins\\aicheckhelper\\aicheckhelper.pln"}
+[2026-12-25T13:06:09.605Z] [INFO] [bridge] -> FileHelper.getmd5 cb=94a13ee4c035d3b35eb546e8b28f5750@getmd5 args={"filepath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\temp\\resources\\\\clear_cache.zip"}
+[2026-12-25T13:06:09.609Z] [INFO] [shim] 强制 stic_record_enable_speex=0（无 speex 编码器，改用 pcm）
+[2026-12-25T13:06:09.609Z] [INFO] [shim] 强制 hd_stic_record_enable_speex=0（无 speex 编码器，改用 pcm）
+[2026-12-25T13:06:09.614Z] [INFO] [shim] 强制 stic_record_enable_speex=0（无 speex 编码器，改用 pcm）
+[2026-12-25T13:06:09.614Z] [INFO] [shim] 强制 hd_stic_record_enable_speex=0（无 speex 编码器，改用 pcm）
+[2026-12-25T13:06:09.642Z] [INFO] [bridge] -> ShellHelper.executecmd cb=02c3c7bb0c4ee73cdcb8713211d7547d@execcmd args={"cmd":"taskkill /IM XDICT.exe","cmd_hide":true}
+[2026-12-25T13:06:09.643Z] [WARN] [exec] 拒绝执行应用目录外的命令: taskkill /IM XDICT.exe
+[2026-12-25T13:06:09.644Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\precheck_audio_async.dll"}
+[2026-12-25T13:06:09.645Z] [INFO] [bridge] -> FileHelper.existfileorfolder cb=daf64fb14aa6e2d38fe678dc89853410@existfileorfloder args={"destPath":"\\\\Users\\\\gaoyiwei\\\\Documents\\\\GitHub\\\\ets-macOS\\\\app\\precheck_tcp.dll"}
+[2026-12-25T13:06:09.645Z] [ERROR] [bridge] 回调执行异常 02c3c7bb0c4ee73cdcb8713211d7547d@execcmd: Unexpected end of JSON input
+[2026-12-25T13:06:10.303Z] [INFO] [cert] 放行 file.fei.ets100.com（cn-hangzhou.oss.aliyuncs.com）
+[2026-12-25T13:06:11.405Z] [INFO] [page:1] https://dcp.changyan.com/dcp-js/analysis.js?sdk_ver=1.0.8
+[2026-12-25T13:06:11.408Z] [INFO] [bridge] -> ShellHelper.getvolume cb=f30ba5e42eb76f31aab3b466784b21b5@getvolume args={"type":1}
+[2026-12-25T13:06:11.913Z] [INFO] [bridge] -> EtsHelper.encode_api_body_v2 cb=702da04380de2e3e2f3d1ca3eef53da3@encode_api_body_v2 args={"body":"W3siciI6Ii9hbm5vdW5jZW1lbnQvbGlzdCIsInBhcmFtcyI6eyJzaWduX3Jlc3BvbnNlIjoxLCJzbiI6InRlc3QiLCJzeXN0ZW0iOjQsImdsb2JhbF9jbGllbnRfdmVyc2lvbiI6IiIsImNoZWNrVG9rZW4iOmZhbHNlfX1d","time":"1798203971912"}
+[2026-12-25T13:06:11.927Z] [INFO] [page:1] config: [object Object]
+[2026-12-25T13:06:11.929Z] [INFO] [page:1] [object Object]
+[2026-12-25T13:06:11.971Z] [INFO] [bridge] -> EtsHelper.check_update cb=0bd4ea11aa044017d02222c17666bb30@check_update args=
+[2026-12-25T13:06:11.977Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/app-start' was loaded over HTTPS, but requested an insecure resource 'http://file.fei.ets100.com/network_test'. This content should also be served over HTTPS.
+[2026-12-25T13:06:12.302Z] [ERROR] [page:2] %cElectron Security Warning (Disabled webSecurity) font-weight: bold; This renderer process has "webSecurity" disabled. This
+  exposes users of this app to severe security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[2026-12-25T13:06:12.303Z] [ERROR] [page:2] %cElectron Security Warning (Insecure Resources) font-weight: bold; This renderer process loads resources using insecure
+  protocols. This exposes users of this app to unnecessary security risks.
+  Consider loading the following resources over HTTPS or FTPS. 
+- http://file.fei.ets100.com/network_test
+- http://file.fei.ets100.com/network_test
+  
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[2026-12-25T13:06:12.303Z] [ERROR] [page:2] %cElectron Security Warning (allowRunningInsecureContent) font-weight: bold; This renderer process has "allowRunningInsecureContent"
+  enabled. This exposes users of this app to severe security risks.
+
+  
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[2026-12-25T13:06:12.305Z] [ERROR] [page:2] %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged.
+[2026-12-25T13:06:13.268Z] [INFO] [bridge] -> appcontroller.init cb=cc58ea639164c57a00901f82a5f907ff@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"cc58ea639164c57a00901f82a5f907ff","error_callback_id":"cc58ea639164c57a00901f82a5f907ff@error"}
+[2026-12-25T13:06:13.268Z] [INFO] [bridge] -> appcontroller.get_win_pos cb=cc58ea639164c57a00901f82a5f907ff@getwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"cc58ea639164c57a00901f82a5f907ff","error_callback_id":"cc58ea639164c57a00901f82a5f907ff@error"}
+[2026-12-25T13:06:13.274Z] [INFO] [bridge] -> appcontroller.init cb=ffa88f7b91d6ce93c8e82f516ef8a893@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"ffa88f7b91d6ce93c8e82f516ef8a893","error_callback_id":"ffa88f7b91d6ce93c8e82f516ef8a893@error"}
+[2026-12-25T13:06:13.275Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=cc58ea639164c57a00901f82a5f907ff@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"ffa88f7b91d6ce93c8e82f516ef8a893","error_callback_id":"ffa88f7b91d6ce93c8e82f516ef8a893@error","win_x":null,"win_y":null,"win_width":900,"win_height":600}
+[2026-12-25T13:06:15.836Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/auth/login' was loaded over HTTPS, but requested an insecure resource 'http://file.fei.ets100.com/network_test'. This content should also be served over HTTPS.
+[2026-12-25T13:06:16.480Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/auth/privacy' was loaded over HTTPS, but requested an insecure frame 'http://www.ets100.com/pc-html/privacy_reg.html'. This content should also be served over HTTPS.
+[2026-12-25T13:06:16.560Z] [INFO] [bridge] -> appcontroller.init cb=a0339a21d131e3809f57f4e0ca6cdf85@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"a0339a21d131e3809f57f4e0ca6cdf85","error_callback_id":"a0339a21d131e3809f57f4e0ca6cdf85@error"}
+[2026-12-25T13:06:16.560Z] [INFO] [bridge] -> appcontroller.get_win_pos cb=a0339a21d131e3809f57f4e0ca6cdf85@getwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"a0339a21d131e3809f57f4e0ca6cdf85","error_callback_id":"a0339a21d131e3809f57f4e0ca6cdf85@error"}
+[2026-12-25T13:06:16.563Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=a0339a21d131e3809f57f4e0ca6cdf85@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"a0339a21d131e3809f57f4e0ca6cdf85","error_callback_id":"a0339a21d131e3809f57f4e0ca6cdf85@error","win_x":null,"win_y":null,"win_width":900,"win_height":600}
+[2026-12-25T13:06:16.850Z] [INFO] [cert] 放行 www.ets100.com（*.ets100.com）
+[2026-12-25T13:06:18.320Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/auth/privacy' was loaded over HTTPS, but requested an insecure resource 'http://file.fei.ets100.com/network_test'. This content should also be served over HTTPS.
+[2026-12-25T13:06:18.438Z] [INFO] [bridge] -> appcontroller.init cb=2fd95cf1113a1a91677da4b2bfebe109@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"2fd95cf1113a1a91677da4b2bfebe109","error_callback_id":"2fd95cf1113a1a91677da4b2bfebe109@error"}
+[2026-12-25T13:06:18.439Z] [INFO] [bridge] -> appcontroller.get_win_pos cb=2fd95cf1113a1a91677da4b2bfebe109@getwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"2fd95cf1113a1a91677da4b2bfebe109","error_callback_id":"2fd95cf1113a1a91677da4b2bfebe109@error"}
+[2026-12-25T13:06:18.440Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=2fd95cf1113a1a91677da4b2bfebe109@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"2fd95cf1113a1a91677da4b2bfebe109","error_callback_id":"2fd95cf1113a1a91677da4b2bfebe109@error","win_x":null,"win_y":null,"win_width":900,"win_height":600}
+[2026-12-25T13:06:19.452Z] [ERROR] [page:2] Mixed Content: The page at 'https://statics.ets100.com/ets-student-pc-web/index.html#/auth/register' was loaded over HTTPS, but requested an insecure resource 'http://file.fei.ets100.com/network_test'. This content should also be served over HTTPS.
+[2026-12-25T13:06:19.566Z] [INFO] [bridge] -> appcontroller.init cb=1f68e3d9e739b770b91e6c87a0632893@init args={"win_name":"讯飞E听说","win_class":"SHELL","id":"1f68e3d9e739b770b91e6c87a0632893","error_callback_id":"1f68e3d9e739b770b91e6c87a0632893@error"}
+[2026-12-25T13:06:19.567Z] [INFO] [bridge] -> appcontroller.get_win_pos cb=1f68e3d9e739b770b91e6c87a0632893@getwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"1f68e3d9e739b770b91e6c87a0632893","error_callback_id":"1f68e3d9e739b770b91e6c87a0632893@error"}
+[2026-12-25T13:06:19.567Z] [INFO] [bridge] -> appcontroller.set_win_pos cb=1f68e3d9e739b770b91e6c87a0632893@setwinpos args={"win_name":"讯飞E听说","win_class":"SHELL","id":"1f68e3d9e739b770b91e6c87a0632893","error_callback_id":"1f68e3d9e739b770b91e6c87a0632893@error","win_x":null,"win_y":null,"win_width":900,"win_height":600}
+

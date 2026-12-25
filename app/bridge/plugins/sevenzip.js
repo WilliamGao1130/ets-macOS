@@ -18,20 +18,42 @@ function tryExec(cmd, args, opts = {}) {
   });
 }
 
+/** 仓库/压缩包里的 7zz 可能丢了执行位（Windows 上传到 GitHub 会丢），用之前补上 */
+function ensureExecutable(file) {
+  try {
+    fs.accessSync(file, fs.constants.X_OK);
+    return true;
+  } catch (e) { /* 补执行位 */ }
+  try {
+    fs.chmodSync(file, 0o755);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 async function unzipWith(zipFile, destPath, password) {
   const sevenZip = path.join(__dirname, '../../../resources/7zz');
-  if (fs.existsSync(sevenZip)) {
+  let lastErr = '';
+  if (fs.existsSync(sevenZip) && ensureExecutable(sevenZip)) {
     const args = ['x', zipFile, `-o${destPath}`, '-y'];
     if (password) args.push(`-p${password}`);
     const r = await tryExec(sevenZip, args);
     if (r.ok) return { ok: true };
+    lastErr = r.err;
     // 7zz 架构不匹配（例如 Intel Mac 上是 arm64 二进制）时继续尝试系统工具
   }
-  // ditto 支持 zip（含密码会失败，但不影响无密码包）
-  const d = await tryExec('/usr/bin/ditto', ['-x', '-k', zipFile, destPath]);
-  if (d.ok) return { ok: true };
-  const u = await tryExec('/usr/bin/unzip', ['-o', '-q', zipFile, '-d', destPath]);
-  return { ok: u.ok, err: u.err || d.err };
+  // 带密码的资源包 ditto 解不了，直接用 unzip -P
+  if (!password) {
+    const d = await tryExec('/usr/bin/ditto', ['-x', '-k', zipFile, destPath]);
+    if (d.ok) return { ok: true };
+    lastErr = lastErr || d.err;
+  }
+  const args = ['-o', '-q'];
+  if (password) args.push('-P', password);
+  args.push(zipFile, '-d', destPath);
+  const u = await tryExec('/usr/bin/unzip', args);
+  return { ok: u.ok, err: u.err || lastErr || 'unzip failed' };
 }
 
 module.exports = {
@@ -56,8 +78,9 @@ module.exports = {
     const zipFile = api.ctx.resolve(p.zipFile || p.zipFilePath);
     const list = (p.filePaths || []).map((x) => api.ctx.resolve(x));
     const sevenZip = path.join(__dirname, '../../../resources/7zz');
-    const cmd = fs.existsSync(sevenZip) ? sevenZip : '/usr/bin/zip';
-    const args = fs.existsSync(sevenZip)
+    const has7z = fs.existsSync(sevenZip) && ensureExecutable(sevenZip);
+    const cmd = has7z ? sevenZip : '/usr/bin/zip';
+    const args = has7z
       ? ['a', '-tzip', zipFile, ...list]
       : ['-r', zipFile, ...list];
     tryExec(cmd, args).then((r) => api.respond(r.ok ? '0' : (r.err || 'zip failed')));
@@ -67,7 +90,15 @@ module.exports = {
     const p = api.payload || {};
     const zipFile = api.ctx.resolve(p.zipFile || p.zipFilePath);
     const sevenZip = path.join(__dirname, '../../../resources/7zz');
-    if (!fs.existsSync(sevenZip)) { api.respond('0'); return; }
-    tryExec(sevenZip, ['t', zipFile]).then((r) => api.respond(r.ok ? '0' : r.err));
+    if (fs.existsSync(sevenZip) && ensureExecutable(sevenZip)) {
+      tryExec(sevenZip, ['t', zipFile]).then((r) => api.respond(r.ok ? '0' : r.err));
+      return;
+    }
+    // 没有 7zz 时退回系统 unzip（带密码的包要传 -P）
+    const args = ['-t', '-q'];
+    const password = p.passWord || p.password;
+    if (password) args.push('-P', password);
+    args.push(zipFile);
+    tryExec('/usr/bin/unzip', args).then((r) => api.respond(r.ok ? '0' : r.err));
   }
 };
